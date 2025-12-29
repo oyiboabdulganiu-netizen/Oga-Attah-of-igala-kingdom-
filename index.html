@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Royal Igala Kingdom | His Royal Highness Oga Attah</title>
+<style>
+/* GENERAL STYLES */
+body {margin:0;font-family:"Segoe UI",Arial,sans-serif;background:#f7f7f7;color:#333;overflow-x:hidden;scroll-behavior:smooth;}
+section {padding:150px 40px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh;opacity:0;transform:translateY(40px) scale(0.95);transition:all 1s ease;}
+section.show {opacity:1;transform:translateY(0) scale(1);}
+h2{font-size:50px;font-weight:900;color:#004080;margin-bottom:25px;transition:0.5s;}
+h2:hover{color:#ffd700;transform:scale(1.05);}
+p{font-size:22px;font-weight:700;max-width:900px;line-height:1.6;}
+img {border-radius:20px;box-shadow:0 0 50px rgba(0,0,0,0.6);margin-bottom:25px;transition:0.5s;}
+img:hover{transform:scale(1.05);box-shadow:0 0 70px rgba(0,0,0,0.8);}
+button.main {background:#ffd700;color:#004080;padding:12px 25px;border:none;font-size:18px;font-weight:bold;cursor:pointer;border-radius:25px;margin:10px;transition:0.3s;}
+button.main:hover{background:#e6c200;transform:scale(1.05);}
+
+/* NAVIGATION */
+nav {display:flex;justify-content:center;align-items:center;gap:30px;position:fixed;top:0;width:100%;background:#004080;padding:20px 0;z-index:1000;box-shadow:0 5px 15px rgba(0,0,0,0.3);}
+nav a, nav button {font-size:20px;font-weight:800;color:#ffd700;text-decoration:none;padding:12px 20px;border-radius:12px;background:rgba(255,215,0,0.05);transition:all 0.3s ease;}
+nav a:hover, nav button:hover {background:#ffd700;color:#004080;transform:scale(1.05);}
+
+/* FLASHER */
+#flasher {position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(120deg,#ffd700,#004080,#002b5c);color:white;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:bold;z-index:2000;flex-direction:column;text-align:center;opacity:1;transition:opacity 1s;}
+
+/* HERO */
+#home {background:linear-gradient(to bottom, rgba(0,64,128,0.8), rgba(255,215,0,0.2)), url('images/oga-attah.jpg') center/cover no-repeat;position:relative;color:white;}
+#home h2,#home p {color:#ffd700;text-shadow:2px 2px 5px rgba(0,0,0,0.7);}
+
+/* AUDIO PANEL */
+.audio-panel {background:rgba(0,0,0,0.6);padding:18px;border-radius:20px;max-width:520px;margin:20px auto;}
+
+/* GALLERY GRID */
+.gallery-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;max-width:900px;margin:auto;}
+.gallery-grid img {width:100%;cursor:pointer;border-radius:15px;transition:0.5s;}
+
+/* LIGHTBOX */
+#lightbox {display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);justify-content:center;align-items:center;flex-direction:column;z-index:3000;}
+#lightbox-img {max-width:90%;max-height:80%;border-radius:15px;transition:0.5s;}
+#caption {color:#ffd700;font-size:22px;font-weight:bold;margin:15px;}
+#prev,#next {position:absolute;top:50%;font-size:36px;color:#ffd700;background:rgba(0,0,0,0.5);border:none;padding:10px 20px;cursor:pointer;border-radius:10px;transform:translateY(-50%);}
+#prev {left:20px;} #next {right:20px;}
+#prev:hover,#next:hover {background:#ffd700;color:#004080;}
+
+/* FOOTER */
+footer {background:#004080;color:#ffd700;padding:30px 20px;text-align:center;font-size:16px;font-weight:bold;}
+footer a {color:#ffd700;text-decoration:none;font-weight:bold;margin:0 10px;}
+#backToTop {margin-top:15px;padding:10px 20px;font-weight:bold;color:#004080;background:#ffd700;border:none;border-radius:20px;cursor:pointer;transition:0.3s;}
+#backToTop:hover {background:#e6c200;}
+
+/* RESPONSIVE */
+@media(max-width:768px){section h2{font-size:38px;}section p{font-size:18px;} img{width:250px;}}
+</style>
+</head>
+<body>
+
+<!-- FLASHER -->
+<div id="flasher">
+  <p>🌸 Welcome to the Royal Igala Kingdom 🌸</p>
+  <p>By His Holiness the Great Hindu</p>
+</div>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#home">HOME</a>
+  <a href="#about">ABOUT</a>
+  <a href="#wisdom">WISDOM</a>
+  <a href="#gallery">GALLERY</a>
+  <a href="#events">EVENTS</a>
+  <a href="#contact">CONTACT</a>
+  <button onclick="setLanguage('en')">ENGLISH</button>
+  <button onclick="setLanguage('ig')">IGALA</button>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <h2>WELCOME TO THE ROYAL IGALA KINGDOM</h2>
+  <p>"His Royal Highness Oga Attah embodies wisdom, culture, and visionary leadership. Explore his legacy and the rich heritage of the Igala people."</p>
+  <div class="audio-panel">
+    <p><strong>🎙️ Royal Narration</strong></p>
+    <audio id="narration" controls>
+      <source src="man.mp3" type="audio/mpeg">
+    </audio>
+    <p>Playback Speed</p>
+    <button onclick="setSpeed(0.75)">0.75×</button>
+    <button onclick="setSpeed(1)">1×</button>
+    <button onclick="setSpeed(1.25)">1.25×</button>
+    <button onclick="setSpeed(1.5)">1.5×</button>
+  </div>
+  <button class="main" onclick="scrollToSection('about')">Discover His Legacy</button>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>ABOUT HIS ROYAL HIGHNESS</h2>
+  <img src="man.jpg">
+  <p>His Royal Highness Oga Attah is a custodian of tradition and a visionary leader whose life exemplifies integrity, culture, and guidance. His wisdom inspires leaders and citizens alike.</p>
+  <p>He promotes education, unity, healthcare, and the arts, ensuring the Igala Kingdom thrives culturally, socially, and economically.</p>
+  <p style="font-weight:bold;color:#004080;">Created by Abdul Ganiyu</p>
+</section>
+
+<!-- WISDOM -->
+<section id="wisdom">
+  <h2>WORDS OF WISDOM</h2>
+  <p>“Leadership is understanding the hearts of the people.”</p>
+  <p>“True wisdom comes from listening and guiding with empathy.”</p>
+  <p>“Preserve culture, embrace the future, and inspire generations.”</p>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <h2>ROYAL GALLERY</h2>
+  <div class="gallery-grid">
+    <img src="man.jpg" alt="Oga Attah in the palace" onclick="openLightbox(this)">
+    <img src="woman.jpg" alt="Community visit" onclick="openLightbox(this)">
+    <img src="boy.jpg" alt="Igala festival" onclick="openLightbox(this)">
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="closeLightbox()">
+  <span id="caption"></span>
+  <img id="lightbox-img">
+  <button id="prev" onclick="prevLightbox(event)">&#10094;</button>
+  <button id="next" onclick="nextLightbox(event)">&#10095;</button>
+</div>
+
+<!-- EVENTS -->
+<section id="events">
+  <h2>UPCOMING EVENTS</h2>
+  <p>Stay updated with ceremonies, festivals, and royal activities in the Igala Kingdom.</p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>CONTACT THE ROYAL OFFICE</h2>
+  <p>📞 Phone: <a href="tel:+2348104240514">+234 810 424 0514</a></p>
+  <p>💬 WhatsApp: <a href="https://wa.me/2348104240514" target="_blank">Chat Now</a></p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#wisdom">WISDOM</a>
+    <a href="#gallery">GALLERY</a>
+    <a href="#events">EVENTS</a>
+    <a href="#contact">CONTACT</a>
+  </div>
+  <div style="margin-top:15px;">
+    <a href="https://wa.me/2348104240514" target="_blank">WhatsApp</a> |
+    <a href="#">Facebook</a> |
+    <a href="#">Instagram</a>
+  </div>
+  <button id="backToTop">↑ Back to Top</button>
+  <p>© 2025 His Royal Highness Oga Attah of Igala Kingdom</p>
+</footer>
+
+<script>
+// FLASHER
+window.addEventListener("load",()=>{
+  setTimeout(()=>{
+    const flasher=document.getElementById("flasher");
+    flasher.style.opacity=0;
+    setTimeout(()=>{flasher.style.display="none";},1000);
+  },3000);
+});
+
+// SECTION FADE-IN
+const sections=document.querySelectorAll("section");
+window.addEventListener("scroll",()=>{
+  sections.forEach(sec=>{
+    if(sec.getBoundingClientRect().top < window.innerHeight-100){sec.classList.add("show");}
+  });
+});
+
+// SCROLL TO SECTION
+function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:"smooth"});}
+
+// LANGUAGE
+function setLanguage(lang){alert("Language switched to: "+lang);}
+
+// AUDIO SPEED
+function setSpeed(speed){const narration=document.getElementById("narration"); if(narration)narration.playbackRate=speed;}
+
+// LIGHTBOX
+let galleryImages=document.querySelectorAll('.gallery-grid img');
+let currentLightIndex=0;
+function openLightbox(img){
+  document.getElementById('lightbox').style.display='flex';
+  document.getElementById('lightbox-img').src=img.src;
+  document.getElementById('caption').innerText=img.alt;
+  currentLightIndex=Array.from(galleryImages).indexOf(img);
+}
+function closeLightbox(){document.getElementById('lightbox').style.display='none';}
+function nextLightbox(event){event.stopPropagation(); currentLightIndex=(currentLightIndex+1)%galleryImages.length; updateLightbox();}
+function prevLightbox(event){event.stopPropagation(); currentLightIndex=(currentLightIndex-1+galleryImages.length)%galleryImages.length; updateLightbox();}
+function updateLightbox(){
+  let img=galleryImages[currentLightIndex];
+  document.getElementById('lightbox-img').src=img.src;
+  document.getElementById('caption').innerText=img.alt;
+}
+
+// BACK TO TOP BUTTON
+const backToTop=document.getElementById('backToTop');
+backToTop.addEventListener('click',()=>{window.scrollTo({top:0,behavior:'smooth'});});
+</script>
+
+</body>
+</html>
